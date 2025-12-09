@@ -1,0 +1,163 @@
+.cal-container {
+  width: 340px;
+  font-family: "Roboto", Arial, sans-serif;
+  color: #444;
+}
+
+/* --- Toolbar --- */
+.cal-toolbar {
+  padding: 8px 0;
+  margin-bottom: 10px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+select {
+  border: none;
+  border-bottom: 1px solid #ccc;
+  padding: 4px 2px;
+  font-size: 15px;
+  outline: none;
+  background: transparent;
+}
+
+.arrow-group {
+  margin-left: auto;
+  display: flex;
+  gap: 5px;
+}
+
+.arrow-group button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-size: 18px;
+  padding: 4px;
+  color: #555;
+}
+
+/* --- Grid del calendario --- */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  row-gap: 12px;
+  column-gap: 4px;
+  padding-top: 10px;
+}
+
+.cal-header {
+  text-align: center;
+  font-size: 13px;
+  font-weight: 500;
+  color: #999;
+}
+
+/* Celda del día */
+.cal-cell {
+  text-align: center;
+}
+
+/* Circulo del día */
+.day-wrapper {
+  width: 36px;
+  height: 36px;
+  margin: auto;
+  border-radius: 50%;
+  line-height: 36px;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+/* --- Estilos de estados --- */
+.feriado,
+.falla,
+.danger {
+  background: #ffd9d9 !important;
+  color: #000;
+}
+
+.vaca,
+.vacaciones,
+.rango {
+  background: #d76800 !important;
+  color: white !important;
+}
+
+.ausencia,
+.ausente {
+  background: #6c3cff !important;
+  color: white !important;
+}
+
+/* Hover opcional */
+.day-wrapper:hover {
+  box-shadow: 0 0 0 3px #e0e0e0 inset;
+}
+
+/* Leyenda */
+.legend {
+  margin-top: 20px;
+  display: flex;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.legend-circle {
+  width: 14px;
+  height: 14px;
+  display: inline-block;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+
+.legend .feriado {
+  background: #ffd9d9;
+}
+
+.legend .vaca {
+  background: #d76800;
+}
+
+.legend .ausencia {
+  background: #6c3cff;
+}
+
+/* --- VACACIONES --- */
+
+/* Día inicial (círculo completo fuerte) */
+.vaca-start {
+  background: #d76800 !important;
+  color: white !important;
+  border-radius: 50%;
+}
+
+/* Día final (círculo completo fuerte) */
+.vaca-end {
+  background: #d76800 !important;
+  color: white !important;
+  border-radius: 50%;
+}
+
+/* Día intermedio (banda horizontal suave) */
+.vaca-mid {
+  background: none !important;
+  position: relative;
+}
+
+.vaca-mid::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: -50%;
+  width: 200%;
+  height: 14px;
+  background: #f7c89e;
+  border-radius: 8px;
+  transform: translateY(-50%);
+  z-index: -1;
+}

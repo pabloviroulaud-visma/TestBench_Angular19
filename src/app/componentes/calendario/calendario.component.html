@@ -1,0 +1,46 @@
+<div class="cal-container">
+
+  <div class="cal-toolbar">
+    <div class="row">
+      <select [(ngModel)]="anioActual" (change)="refresh()">
+        <option *ngFor="let y of anios">{{ y }}</option>
+      </select>
+
+      <select [(ngModel)]="mesActual" (change)="refresh()">
+        <option *ngFor="let m of meses" [value]="m.value">
+          {{ m.label }}
+        </option>
+      </select>
+
+      <div class="arrow-group">
+        <button (click)="mesAnterior()"><span>&lt;</span></button>
+        <button (click)="mesSiguiente()"><span>&gt;</span></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Calendario -->
+  <div class="cal-grid">
+    <div class="cal-header" *ngFor="let d of diasSemana">
+      {{ d }}
+    </div>
+
+    <div class="cal-cell"
+         *ngFor="let d of diasMes">
+
+      <div class="day-wrapper"
+           [ngClass]="d.estado.class">
+        {{ d.numero }}
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Leyenda -->
+  <div class="legend">
+    <div><span class="legend-circle feriado"></span> Feriados</div>
+    <div><span class="legend-circle vaca"></span> Vacaciones</div>
+    <div><span class="legend-circle ausencia"></span> Ausencias</div>
+  </div>
+
+</div>
